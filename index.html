@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Snake Game</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,10 +30,20 @@
                 </h3>
             </div>
             </div>
+
              <div class="board">
                 
              </div>
+
+            <!-- Mobile touch D-pad (shown only on small screens via CSS) -->
+            <div class="d-pad" id="d-pad">
+                <button class="d-pad-up"    id="btn-up"    aria-label="Up">▲</button>
+                <button class="d-pad-left"  id="btn-left"  aria-label="Left">◀</button>
+                <button class="d-pad-right" id="btn-right" aria-label="Right">▶</button>
+                <button class="d-pad-down"  id="btn-down"  aria-label="Down">▼</button>
+            </div>
         </section>
+
         <div class="modal">
             <div class="start-game">
                 <h3>Welcome to the <span id="name">Snake Game</span></h3>

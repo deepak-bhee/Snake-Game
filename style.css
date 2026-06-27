@@ -64,7 +64,7 @@ h3{
 }
 
 #name{
-    font-size: 4rem;
+    font-size: clamp(1.5rem, 8vw, 4rem);
     font-weight: bold;
     text-align: center;
     padding: var(--space-lg);
@@ -75,7 +75,7 @@ h3{
 }
 
 #name1{
-    font-size: 4rem;
+    font-size: clamp(1.5rem, 8vw, 4rem);
     font-weight: bold;
     text-align: center;
     padding: var(--space-lg);
@@ -106,6 +106,7 @@ h3{
 .btn:hover{
   transform: scale(1.1);
 }
+
 section{
     padding: var(--space-2xl);
     display: flex;
@@ -113,26 +114,29 @@ section{
     height: 100%;
     gap: var(--space-lg);
 }
+
 section .infos{
     width: 100%;
     display: flex;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
 }
 
 .info{
     padding: var(--space-sm) var(--space-md);
     border: 1px solid var(--border-primary-color);
     border-radius: var(--border-radius-sm);
-
+    flex: 1 1 auto;
+    text-align: center;
 }
 
 .board{
     border: 1px solid var(--border-primary-color);
-    flex-grow:1;
+    flex-grow: 1;
     display: grid;
-    grid-template-columns: repeat(auto-fill,minmax(50px,1fr));
-    grid-template-rows: repeat(auto-fill,minmax(50px,1fr));
-    
+    /* columns/rows set dynamically via JS */
+    overflow: hidden;
 }
 
 .block{
@@ -157,14 +161,14 @@ section .infos{
     display: flex;
     justify-content: center;
     align-items: center;
-    
-
+    padding: var(--space-md);
 }
 
 .modal .start-game,
 .modal .game-over{
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--space-md);
 
 }
@@ -175,4 +179,73 @@ section .infos{
 
 .head{
     background-color: var(--bg-head-color);
+}
+
+/* ── Mobile touch D-pad ────────────────────────────────────────────────── */
+.d-pad{
+    display: none; /* hidden on desktop */
+    grid-template-areas:
+        ". up ."
+        "left . right"
+        ". down .";
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 6px;
+    width: min(180px, 45vw);
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+
+.d-pad button{
+    background: rgba(255,255,255,0.1);
+    border: 1px solid var(--border-primary-color);
+    border-radius: var(--border-radius-sm);
+    color: var(--text-primary-color);
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 10px;
+    touch-action: manipulation;
+    transition: background 0.15s;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.d-pad button:active{
+    background: rgba(255,255,255,0.3);
+}
+
+.d-pad-up    { grid-area: up; }
+.d-pad-left  { grid-area: left; }
+.d-pad-right { grid-area: right; }
+.d-pad-down  { grid-area: down; }
+
+/* ── Responsive breakpoints ────────────────────────────────────────────── */
+@media (max-width: 600px){
+    section{
+        padding: var(--space-sm);
+        gap: var(--space-sm);
+    }
+
+    h3{
+        font-size: 1rem;
+    }
+
+    .info{
+        padding: var(--space-xs) var(--space-sm);
+        font-size: 0.85rem;
+    }
+
+    /* show the D-pad on touch/mobile screens */
+    .d-pad{
+        display: grid;
+    }
+}
+
+@media (max-width: 400px){
+    .info{
+        font-size: 0.75rem;
+    }
+    .d-pad{
+        width: min(150px, 50vw);
+    }
 }
